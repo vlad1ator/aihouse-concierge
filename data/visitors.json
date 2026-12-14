@@ -1,0 +1,73 @@
+[
+  {
+    "id": "v01",
+    "name": "Anika Vogt",
+    "hub": "Berlin",
+    "skills": [
+      "robotics",
+      "hardware"
+    ],
+    "working_on": "robotics startup (warehouse picking)",
+    "visiting": "Bay Area, January",
+    "interests": [
+      "cycling",
+      "surfing"
+    ]
+  },
+  {
+    "id": "v02",
+    "name": "Lukas Brenner",
+    "hub": "Berlin",
+    "skills": [
+      "LLM agents"
+    ],
+    "working_on": "agent ops platform",
+    "visiting": "Bay Area, February",
+    "interests": [
+      "climbing",
+      "techno"
+    ]
+  },
+  {
+    "id": "v03",
+    "name": "Eleni Christou",
+    "hub": "Cyprus",
+    "skills": [
+      "fundraising",
+      "fintech"
+    ],
+    "working_on": "payments for AI agents",
+    "visiting": "Bay Area, March",
+    "interests": [
+      "sailing"
+    ]
+  },
+  {
+    "id": "v04",
+    "name": "Nikos Petrou",
+    "hub": "Cyprus",
+    "skills": [
+      "computer vision"
+    ],
+    "working_on": "drone crop monitoring",
+    "visiting": "Bay Area, January",
+    "interests": [
+      "surfing"
+    ]
+  },
+  {
+    "id": "v05",
+    "name": "Jana Richter",
+    "hub": "Berlin",
+    "skills": [
+      "design",
+      "UX"
+    ],
+    "working_on": "voice UI toolkit",
+    "visiting": "Bay Area, April",
+    "interests": [
+      "nightlife",
+      "dancing"
+    ]
+  }
+]

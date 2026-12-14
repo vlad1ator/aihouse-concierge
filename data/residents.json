@@ -1,0 +1,915 @@
+[
+  {
+    "id": "r01",
+    "name": "Ines Calder",
+    "house": "Menlo Park",
+    "skills": [
+      "robotics",
+      "motion planning",
+      "ROS"
+    ],
+    "working_on": "manipulation policy for warehouse arms",
+    "has_car": false,
+    "hobbies": [
+      "cycling",
+      "3D printing"
+    ],
+    "weekend": [
+      "bikes to Stanford",
+      "rides Old La Honda"
+    ],
+    "card": {
+      "open_to": [
+        "demo reviews",
+        "robotics intros"
+      ],
+      "available": [
+        "Tue 18:00-20:00",
+        "Thu 07:00-08:00"
+      ],
+      "limits": [
+        "max 1 intro/week",
+        "no recruiters"
+      ],
+      "intros_this_week": 1
+    }
+  },
+  {
+    "id": "r02",
+    "name": "Teo Marsh",
+    "house": "Menlo Park",
+    "skills": [
+      "robotics",
+      "embedded",
+      "PCB design"
+    ],
+    "working_on": "open-source servo controller",
+    "has_car": false,
+    "hobbies": [
+      "cycling",
+      "synths"
+    ],
+    "weekend": [
+      "bikes to Stanford",
+      "rides Old La Honda"
+    ],
+    "card": {
+      "open_to": [
+        "hardware questions",
+        "coffee chats"
+      ],
+      "available": [
+        "Sat 10:00-12:00"
+      ],
+      "limits": [
+        "weekends only"
+      ],
+      "intros_this_week": 0
+    }
+  },
+  {
+    "id": "r03",
+    "name": "Priya Okafor",
+    "house": "Menlo Park",
+    "skills": [
+      "computer vision",
+      "robotics"
+    ],
+    "working_on": "vision stack for drone inspection",
+    "has_car": true,
+    "hobbies": [
+      "cycling",
+      "bouldering"
+    ],
+    "weekend": [
+      "bikes to Stanford",
+      "rides Old La Honda"
+    ],
+    "card": {
+      "open_to": [
+        "vision questions"
+      ],
+      "available": [
+        "Mon 19:00-20:00"
+      ],
+      "limits": [
+        "no recruiters"
+      ],
+      "intros_this_week": 0
+    }
+  },
+  {
+    "id": "r04",
+    "name": "Jonas Feld",
+    "house": "Menlo Park",
+    "skills": [
+      "reinforcement learning",
+      "simulation"
+    ],
+    "working_on": "sim-to-real benchmark",
+    "has_car": false,
+    "hobbies": [
+      "cycling",
+      "chess"
+    ],
+    "weekend": [
+      "bikes to Stanford"
+    ],
+    "card": {
+      "open_to": [
+        "research chats"
+      ],
+      "available": [
+        "Wed 12:00-13:00"
+      ],
+      "limits": [
+        "max 2 intros/week"
+      ],
+      "intros_this_week": 0
+    }
+  },
+  {
+    "id": "r05",
+    "name": "Mara Quill",
+    "house": "Menlo Park",
+    "skills": [
+      "mechanical design",
+      "robotics"
+    ],
+    "working_on": "low-cost robot gripper",
+    "has_car": true,
+    "hobbies": [
+      "cycling",
+      "woodworking"
+    ],
+    "weekend": [
+      "rides Old La Honda",
+      "farmers market"
+    ],
+    "card": {
+      "open_to": [
+        "gripper design feedback"
+      ],
+      "available": [
+        "Fri 17:00-18:00"
+      ],
+      "limits": [
+        "no pitches"
+      ],
+      "intros_this_week": 0
+    }
+  },
+  {
+    "id": "r06",
+    "name": "Dev Anand",
+    "house": "Menlo Park",
+    "skills": [
+      "LLM agents",
+      "Python"
+    ],
+    "working_on": "agent eval harness",
+    "has_car": false,
+    "hobbies": [
+      "cycling",
+      "running"
+    ],
+    "weekend": [
+      "bikes to Stanford"
+    ],
+    "card": {
+      "open_to": [
+        "agent evals"
+      ],
+      "available": [
+        "Thu 12:00-13:00"
+      ],
+      "limits": [],
+      "intros_this_week": 0
+    }
+  },
+  {
+    "id": "r07",
+    "name": "Lena Brook",
+    "house": "Menlo Park",
+    "skills": [
+      "product design",
+      "UX"
+    ],
+    "working_on": "robot teleop UI",
+    "has_car": false,
+    "hobbies": [
+      "cycling",
+      "sketching"
+    ],
+    "weekend": [
+      "rides Old La Honda"
+    ],
+    "card": {
+      "open_to": [
+        "design critiques"
+      ],
+      "available": [
+        "Tue 12:00-13:00"
+      ],
+      "limits": [
+        "max 1 intro/week"
+      ],
+      "intros_this_week": 0
+    }
+  },
+  {
+    "id": "r08",
+    "name": "Omar Haddad",
+    "house": "Menlo Park",
+    "skills": [
+      "firmware",
+      "robotics"
+    ],
+    "working_on": "battery management for legged robots",
+    "has_car": true,
+    "hobbies": [
+      "cycling",
+      "cooking"
+    ],
+    "weekend": [
+      "bikes to Stanford",
+      "rides Old La Honda"
+    ],
+    "card": {
+      "open_to": [
+        "firmware help"
+      ],
+      "available": [
+        "Sun 15:00-17:00"
+      ],
+      "limits": [
+        "weekends only"
+      ],
+      "intros_this_week": 0
+    }
+  },
+  {
+    "id": "r09",
+    "name": "Kai Moreno",
+    "house": "Mountain View",
+    "skills": [
+      "robotics",
+      "controls",
+      "legged locomotion"
+    ],
+    "working_on": "quadruped controller startup",
+    "has_car": true,
+    "hobbies": [
+      "surfing",
+      "climbing"
+    ],
+    "weekend": [
+      "surfs Santa Cruz",
+      "beach cleanup Pacifica"
+    ],
+    "card": {
+      "open_to": [
+        "demo reviews",
+        "robotics intros",
+        "can drive to Palo Alto"
+      ],
+      "available": [
+        "Wed 19:00-21:00"
+      ],
+      "limits": [
+        "no recruiters",
+        "max 2 intros/week"
+      ],
+      "intros_this_week": 0
+    }
+  },
+  {
+    "id": "r10",
+    "name": "Sol Navarro",
+    "house": "Mountain View",
+    "skills": [
+      "data engineering",
+      "Rust"
+    ],
+    "working_on": "streaming feature store",
+    "has_car": true,
+    "hobbies": [
+      "surfing",
+      "photography"
+    ],
+    "weekend": [
+      "surfs Santa Cruz"
+    ],
+    "card": {
+      "open_to": [
+        "infra questions"
+      ],
+      "available": [
+        "Mon 18:00-19:00"
+      ],
+      "limits": [],
+      "intros_this_week": 0
+    }
+  },
+  {
+    "id": "r11",
+    "name": "Hana Ito",
+    "house": "Mountain View",
+    "skills": [
+      "speech models",
+      "audio"
+    ],
+    "working_on": "on-device voice assistant",
+    "has_car": false,
+    "hobbies": [
+      "surfing",
+      "piano"
+    ],
+    "weekend": [
+      "surfs Santa Cruz",
+      "beach cleanup Pacifica"
+    ],
+    "card": {
+      "open_to": [
+        "audio ML chats"
+      ],
+      "available": [
+        "Thu 19:00-20:00"
+      ],
+      "limits": [
+        "max 1 intro/week"
+      ],
+      "intros_this_week": 0
+    }
+  },
+  {
+    "id": "r12",
+    "name": "Ravi Sethi",
+    "house": "Mountain View",
+    "skills": [
+      "GPU kernels",
+      "CUDA"
+    ],
+    "working_on": "inference optimizer",
+    "has_car": true,
+    "hobbies": [
+      "surfing",
+      "tennis"
+    ],
+    "weekend": [
+      "surfs Santa Cruz"
+    ],
+    "card": {
+      "open_to": [
+        "performance reviews"
+      ],
+      "available": [
+        "Tue 20:00-21:00"
+      ],
+      "limits": [
+        "no pitches"
+      ],
+      "intros_this_week": 0
+    }
+  },
+  {
+    "id": "r13",
+    "name": "Elsa Varga",
+    "house": "Mountain View",
+    "skills": [
+      "growth",
+      "marketing"
+    ],
+    "working_on": "dev-tool launch playbook",
+    "has_car": false,
+    "hobbies": [
+      "yoga",
+      "surfing"
+    ],
+    "weekend": [
+      "surfs Santa Cruz",
+      "farmers market"
+    ],
+    "card": {
+      "open_to": [
+        "launch feedback"
+      ],
+      "available": [
+        "Fri 12:00-13:00"
+      ],
+      "limits": [],
+      "intros_this_week": 0
+    }
+  },
+  {
+    "id": "r14",
+    "name": "Bruno Lake",
+    "house": "Mountain View",
+    "skills": [
+      "backend",
+      "Go"
+    ],
+    "working_on": "agent sandbox service",
+    "has_car": true,
+    "hobbies": [
+      "surfing",
+      "board games"
+    ],
+    "weekend": [
+      "surfs Santa Cruz"
+    ],
+    "card": {
+      "open_to": [
+        "backend questions"
+      ],
+      "available": [
+        "Wed 12:00-13:00"
+      ],
+      "limits": [
+        "no recruiters"
+      ],
+      "intros_this_week": 0
+    }
+  },
+  {
+    "id": "r15",
+    "name": "Nia Cole",
+    "house": "Mountain View",
+    "skills": [
+      "evals",
+      "safety"
+    ],
+    "working_on": "red-team dataset",
+    "has_car": false,
+    "hobbies": [
+      "running",
+      "surfing"
+    ],
+    "weekend": [
+      "beach cleanup Pacifica"
+    ],
+    "card": {
+      "open_to": [
+        "safety chats"
+      ],
+      "available": [
+        "Sat 09:00-10:00"
+      ],
+      "limits": [
+        "weekends only"
+      ],
+      "intros_this_week": 0
+    }
+  },
+  {
+    "id": "r16",
+    "name": "Zane Ortiz",
+    "house": "San Francisco",
+    "skills": [
+      "robotics",
+      "SLAM"
+    ],
+    "working_on": "indoor mapping for delivery bots",
+    "has_car": false,
+    "hobbies": [
+      "climbing",
+      "DJing"
+    ],
+    "weekend": [
+      "climbs Mission Cliffs",
+      "Mission bar crawl"
+    ],
+    "card": {
+      "open_to": [
+        "demo reviews"
+      ],
+      "available": [
+        "Sat 14:00-16:00"
+      ],
+      "limits": [
+        "no recruiters",
+        "SF only"
+      ],
+      "intros_this_week": 0
+    }
+  },
+  {
+    "id": "r17",
+    "name": "Ada Finch",
+    "house": "San Francisco",
+    "skills": [
+      "frontend",
+      "TypeScript"
+    ],
+    "working_on": "AI notebook UI",
+    "has_car": false,
+    "hobbies": [
+      "climbing",
+      "live music"
+    ],
+    "weekend": [
+      "climbs Mission Cliffs",
+      "shows at The Independent"
+    ],
+    "card": {
+      "open_to": [
+        "frontend reviews"
+      ],
+      "available": [
+        "Thu 18:00-19:00"
+      ],
+      "limits": [],
+      "intros_this_week": 0
+    }
+  },
+  {
+    "id": "r18",
+    "name": "Max Duval",
+    "house": "San Francisco",
+    "skills": [
+      "fundraising",
+      "sales"
+    ],
+    "working_on": "AI legal assistant",
+    "has_car": false,
+    "hobbies": [
+      "nightlife",
+      "climbing"
+    ],
+    "weekend": [
+      "Mission bar crawl",
+      "climbs Mission Cliffs"
+    ],
+    "card": {
+      "open_to": [
+        "founder chats"
+      ],
+      "available": [
+        "Fri 21:00-23:00"
+      ],
+      "limits": [
+        "no recruiters"
+      ],
+      "intros_this_week": 0
+    }
+  },
+  {
+    "id": "r19",
+    "name": "Lu Chen",
+    "house": "San Francisco",
+    "skills": [
+      "multimodal models"
+    ],
+    "working_on": "video understanding API",
+    "has_car": false,
+    "hobbies": [
+      "climbing",
+      "karaoke"
+    ],
+    "weekend": [
+      "climbs Mission Cliffs",
+      "karaoke in Japantown"
+    ],
+    "card": {
+      "open_to": [
+        "research chats"
+      ],
+      "available": [
+        "Wed 20:00-21:00"
+      ],
+      "limits": [
+        "max 1 intro/week"
+      ],
+      "intros_this_week": 0
+    }
+  },
+  {
+    "id": "r20",
+    "name": "Iris Bell",
+    "house": "San Francisco",
+    "skills": [
+      "community",
+      "events"
+    ],
+    "working_on": "AI meetup series",
+    "has_car": false,
+    "hobbies": [
+      "nightlife",
+      "dancing"
+    ],
+    "weekend": [
+      "Mission bar crawl",
+      "shows at The Independent"
+    ],
+    "card": {
+      "open_to": [
+        "event collabs"
+      ],
+      "available": [
+        "Thu 21:00-22:00"
+      ],
+      "limits": [],
+      "intros_this_week": 0
+    }
+  },
+  {
+    "id": "r21",
+    "name": "Felix Grant",
+    "house": "San Francisco",
+    "skills": [
+      "security",
+      "infra"
+    ],
+    "working_on": "LLM gateway firewall",
+    "has_car": false,
+    "hobbies": [
+      "climbing",
+      "cycling"
+    ],
+    "weekend": [
+      "climbs Mission Cliffs"
+    ],
+    "card": {
+      "open_to": [
+        "security reviews"
+      ],
+      "available": [
+        "Tue 18:00-19:00"
+      ],
+      "limits": [
+        "no pitches"
+      ],
+      "intros_this_week": 0
+    }
+  },
+  {
+    "id": "r22",
+    "name": "Yara Saleh",
+    "house": "San Francisco",
+    "skills": [
+      "design",
+      "brand"
+    ],
+    "working_on": "brand kits for AI startups",
+    "has_car": false,
+    "hobbies": [
+      "nightlife",
+      "climbing"
+    ],
+    "weekend": [
+      "Mission bar crawl",
+      "climbs Mission Cliffs"
+    ],
+    "card": {
+      "open_to": [
+        "design critiques"
+      ],
+      "available": [
+        "Mon 20:00-21:00"
+      ],
+      "limits": [],
+      "intros_this_week": 0
+    }
+  },
+  {
+    "id": "r23",
+    "name": "Noah Pierce",
+    "house": "Palo Alto",
+    "skills": [
+      "robotics",
+      "perception",
+      "fundraising"
+    ],
+    "working_on": "robot arm startup (raised seed)",
+    "has_car": false,
+    "hobbies": [
+      "running",
+      "cycling"
+    ],
+    "weekend": [
+      "bikes to Stanford",
+      "Sand Hill coffee"
+    ],
+    "card": {
+      "open_to": [
+        "demo reviews",
+        "founder chats"
+      ],
+      "available": [
+        "Wed 18:00-19:30"
+      ],
+      "limits": [
+        "max 2 intros/week",
+        "no recruiters"
+      ],
+      "intros_this_week": 1
+    }
+  },
+  {
+    "id": "r24",
+    "name": "Clara Wynn",
+    "house": "Palo Alto",
+    "skills": [
+      "fundraising",
+      "go-to-market"
+    ],
+    "working_on": "AI accounting startup",
+    "has_car": true,
+    "hobbies": [
+      "tennis",
+      "wine"
+    ],
+    "weekend": [
+      "Sand Hill coffee"
+    ],
+    "card": {
+      "open_to": [
+        "fundraising advice"
+      ],
+      "available": [
+        "Tue 08:00-09:00"
+      ],
+      "limits": [
+        "no recruiters"
+      ],
+      "intros_this_week": 0
+    }
+  },
+  {
+    "id": "r25",
+    "name": "Sam Okoro",
+    "house": "Palo Alto",
+    "skills": [
+      "pitch decks",
+      "strategy"
+    ],
+    "working_on": "agent marketplace",
+    "has_car": false,
+    "hobbies": [
+      "running",
+      "podcasts"
+    ],
+    "weekend": [
+      "Sand Hill coffee",
+      "bikes to Stanford"
+    ],
+    "card": {
+      "open_to": [
+        "pitch feedback"
+      ],
+      "available": [
+        "Thu 08:00-09:00"
+      ],
+      "limits": [],
+      "intros_this_week": 0
+    }
+  },
+  {
+    "id": "r26",
+    "name": "Ella Park",
+    "house": "Palo Alto",
+    "skills": [
+      "ML infra",
+      "fundraising"
+    ],
+    "working_on": "fine-tuning platform",
+    "has_car": true,
+    "hobbies": [
+      "golf",
+      "reading"
+    ],
+    "weekend": [
+      "Sand Hill coffee"
+    ],
+    "card": {
+      "open_to": [
+        "infra founder chats"
+      ],
+      "available": [
+        "Mon 07:30-08:30"
+      ],
+      "limits": [
+        "max 1 intro/week"
+      ],
+      "intros_this_week": 0
+    }
+  },
+  {
+    "id": "r27",
+    "name": "Theo Lund",
+    "house": "Palo Alto",
+    "skills": [
+      "hiring",
+      "ops"
+    ],
+    "working_on": "AI recruiting tools",
+    "has_car": true,
+    "hobbies": [
+      "tennis"
+    ],
+    "weekend": [
+      "Sand Hill coffee"
+    ],
+    "card": {
+      "open_to": [
+        "ops questions"
+      ],
+      "available": [
+        "Fri 09:00-10:00"
+      ],
+      "limits": [],
+      "intros_this_week": 0
+    }
+  },
+  {
+    "id": "r28",
+    "name": "Mina Raza",
+    "house": "Palo Alto",
+    "skills": [
+      "healthcare AI",
+      "regulatory"
+    ],
+    "working_on": "clinical notes copilot",
+    "has_car": false,
+    "hobbies": [
+      "hiking",
+      "cooking"
+    ],
+    "weekend": [
+      "hikes Windy Hill"
+    ],
+    "card": {
+      "open_to": [
+        "healthcare chats"
+      ],
+      "available": [
+        "Wed 08:00-09:00"
+      ],
+      "limits": [
+        "no pitches"
+      ],
+      "intros_this_week": 0
+    }
+  },
+  {
+    "id": "r29",
+    "name": "Leo Brandt",
+    "house": "Palo Alto",
+    "skills": [
+      "angel investing",
+      "B2B SaaS"
+    ],
+    "working_on": "angel fund for AI tools",
+    "has_car": true,
+    "hobbies": [
+      "cycling",
+      "sailing"
+    ],
+    "weekend": [
+      "bikes to Stanford",
+      "Sand Hill coffee"
+    ],
+    "card": {
+      "open_to": [
+        "founder chats"
+      ],
+      "available": [
+        "Thu 17:00-18:00"
+      ],
+      "limits": [
+        "max 1 intro/week",
+        "no recruiters"
+      ],
+      "intros_this_week": 0
+    }
+  },
+  {
+    "id": "r30",
+    "name": "Gia Romano",
+    "house": "Palo Alto",
+    "skills": [
+      "devrel",
+      "community"
+    ],
+    "working_on": "open-source agent framework",
+    "has_car": false,
+    "hobbies": [
+      "surfing",
+      "running"
+    ],
+    "weekend": [
+      "surfs Santa Cruz",
+      "Sand Hill coffee"
+    ],
+    "card": {
+      "open_to": [
+        "devrel advice"
+      ],
+      "available": [
+        "Tue 12:00-13:00"
+      ],
+      "limits": [],
+      "intros_this_week": 0
+    }
+  }
+]

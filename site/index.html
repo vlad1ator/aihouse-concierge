@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI House Concierge</title>
+<style>
+  :root { --pine:#0f3d2e; --pine-deep:#0a2a20; --paper:#fffaf0; --ink:#2b2118; --muted:#7a6a58; --line:#eadfc8; --cran:#a4243b; --gold:#c9a24a; --ok:#1d7a3a; --okbg:#e2f1e3; --bad:#a4243b; --badbg:#f9e1e4; --warn:#8a5a00; --warnbg:#fbefc9; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.55 Georgia,'Times New Roman',serif; background:var(--pine); background-image:radial-gradient(circle at 50% -10%, #1b5a43 0, var(--pine) 55%, var(--pine-deep) 100%); background-attachment:fixed; color:var(--ink); min-height:100vh; }
+  header, main, footer { max-width:760px; margin:0 auto; padding:16px; }
+  header { position:relative; overflow:hidden; max-width:none; padding:36px 16px 28px; text-align:center; border-bottom:3px double var(--gold); }
+  header > * { position:relative; z-index:1; max-width:760px; margin-left:auto; margin-right:auto; }
+  header::before, header::after { content:""; position:absolute; left:0; right:0; top:-100%; height:200%; pointer-events:none; z-index:0; }
+  header::before { background-image:radial-gradient(3px 3px at 20px 30px,#fff 98%,transparent),radial-gradient(2px 2px at 90px 80px,#fff 98%,transparent),radial-gradient(3px 3px at 160px 20px,#fff 98%,transparent),radial-gradient(2px 2px at 230px 120px,#fff 98%,transparent),radial-gradient(3px 3px at 300px 60px,#fff 98%,transparent); background-size:320px 160px; opacity:.85; animation:snow 14s linear infinite; }
+  header::after { background-image:radial-gradient(2px 2px at 50px 50px,#fff 98%,transparent),radial-gradient(2px 2px at 130px 110px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 210px 40px,#fff 98%,transparent),radial-gradient(2px 2px at 270px 140px,#fff 98%,transparent); background-size:290px 190px; opacity:.55; animation:snow 22s linear infinite reverse; }
+  @keyframes snow { from { transform:translateY(0); } to { transform:translateY(50%); } }
+  @media (prefers-reduced-motion:reduce) { header::before, header::after { animation:none; } }
+  h1 { margin:0 0 8px; font-family:'Playfair Display',Georgia,serif; font-size:2rem; color:#fff7e0; text-shadow:0 2px 0 rgba(0,0,0,.25); }
+  .premise { margin:0 auto; color:#e9dcb8; font-style:italic; }
+  main { padding-top:24px; }
+  .card { background:var(--paper); border:1px solid var(--line); border-top:5px solid var(--cran); border-radius:14px; padding:18px; margin-bottom:18px; box-shadow:0 6px 18px rgba(0,0,0,.3), inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--line); }
+  h2 { font-family:'Playfair Display',Georgia,serif; font-size:.85rem; text-transform:uppercase; letter-spacing:.1em; color:var(--cran); margin:18px 0 8px; }
+  h2:first-child { margin-top:0; }
+  .request { font-family:'Playfair Display',Georgia,serif; font-size:1.2rem; margin:0; }
+  .sub { background:#fffdf7; border:1px solid var(--line); border-left:4px solid var(--gold); border-radius:8px; padding:12px; margin-bottom:10px; }
+  .sub p { margin:6px 0; }
+  .label { font-size:.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:.07em; display:block; }
+  .opener { border-left:3px solid var(--cran); padding-left:10px; font-style:italic; }
+  .badge { display:inline-block; padding:3px 12px; border-radius:999px; font-size:.8rem; font-weight:700; border:1px solid transparent; }
+  .ok { background:var(--okbg); color:var(--ok); border-color:#b9dcbd; }
+  .bad { background:var(--badbg); color:var(--bad); border-color:#e8b3bb; }
+  .warn { background:var(--warnbg); color:var(--warn); border-color:#ecd48f; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; }
+  .sub .badge.ok { font-size:0; }
+  .sub .badge.ok::before { content:"\2713  On the nice list"; font-size:.8rem; }
+  .card > .row > .badge.bad { font-size:0; }
+  .card > .row > .badge.bad::before { content:"\1F6AB  Blocked"; font-size:.8rem; }
+  .check { padding:10px 0; border-top:1px dashed var(--line); }
+  .check:first-child { border-top:0; }
+  .check .claim { font-weight:700; }
+  .check .ev { color:var(--muted); font-size:.92rem; margin-top:2px; overflow-wrap:anywhere; }
+  .mark { font-weight:700; margin-right:6px; }
+  .mark.ok { background:none; border:0; color:var(--ok); } .mark.bad { background:none; border:0; color:var(--bad); }
+  footer { color:#e9dcb8; font-size:.9rem; text-align:center; padding-bottom:32px; font-style:italic; }
+  footer::before { content:"\2744  \1F384  \2744"; display:block; margin-bottom:6px; color:var(--gold); }
+  .err { color:var(--bad); font-weight:700; }
+  @media (min-width:600px) { h1 { font-size:2.6rem; } }
+</style>
+</head>
+<body>
+<header>
+  <h1><span aria-hidden="true">🎁</span> AI House Concierge</h1>
+  <p class="premise">You become the people you spend your time with. AI House exists so you meet the right ones.</p>
+</header>
+<main id="app"><p>Loading…</p></main>
+<footer>All residents are fictional. Nobody is contacted until the house manager approves.</footer>
+<script>
+function el(tag, cls, txt) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (txt != null) e.textContent = txt;
+  return e;
+}
+function field(parent, label, txt, cls) {
+  const p = el('p', cls);
+  p.appendChild(el('span', 'label', label));
+  p.appendChild(document.createTextNode(txt));
+  parent.appendChild(p);
+}
+const STATUS = { awaiting_approval: ['Awaiting approval', 'warn'], needs_answer: ['Needs answer', 'warn'], approved: ['Approved', 'ok'] };
+
+function render(data) {
+  const app = document.getElementById('app');
+  app.textContent = '';
+  const runs = Array.isArray(data) ? data : [data];
+  runs.forEach(run => {
+    const card = el('section', 'card');
+    const top = el('div', 'row');
+    top.appendChild(el('strong', null, run.task_id || 'Request'));
+    const [st, cls] = STATUS[run.status] || [run.status || 'unknown', 'warn'];
+    top.appendChild(el('span', 'badge ' + cls, st));
+    card.appendChild(top);
+
+    card.appendChild(el('h2', null, 'Request'));
+    card.appendChild(el('p', 'request', run.request));
+    if (run.answer) field(card, 'Answer', run.answer);
+
+    const steps = run.steps || [];
+    const matcher = steps.find(s => s.agent === 'matcher');
+    const replies = {};
+    steps.filter(s => s.agent.startsWith('resident:')).forEach(s => {
+      if (s.output) replies[s.output.id || s.agent.split(':')[1]] = s.output;
+    });
+    const checker = steps.find(s => s.agent === 'checker');
+
+    if (matcher && matcher.output && matcher.output.question) {
+      card.appendChild(el('h2', null, 'Question for requester'));
+      card.appendChild(el('p', null, matcher.output.question));
+    }
+    const cands = (matcher && matcher.output && matcher.output.candidates) || [];
+    if (cands.length) card.appendChild(el('h2', null, 'Matches'));
+    cands.forEach(c => {
+      const box = el('div', 'sub');
+      box.appendChild(el('strong', null, 'Resident ' + c.id));
+      field(box, 'Why', c.why);
+      field(box, 'Opener', c.opener, 'opener');
+      const r = replies[c.id];
+      if (r) {
+        const row = el('div', 'row');
+        row.appendChild(el('span', 'label', 'Resident agent'));
+        const good = r.decision === 'accept';
+        row.appendChild(el('span', 'badge ' + (good ? 'ok' : r.decision === 'counter' ? 'warn' : 'bad'), r.decision));
+        box.appendChild(row);
+        field(box, 'Slot', r.slot || 'none');
+        field(box, 'Reason', r.reason);
+      } else {
+        field(box, 'Resident agent', 'No reply yet');
+      }
+      card.appendChild(box);
+    });
+
+    steps.filter(s => s.error).forEach(s => {
+      field(card, 'Error in ' + s.agent, String(s.error), 'err');
+    });
+
+    if (checker && checker.output) {
+      const row = el('div', 'row');
+      row.appendChild(el('h2', null, 'Checker'));
+      const pass = checker.output.result === 'PASS';
+      row.appendChild(el('span', 'badge ' + (pass ? 'ok' : 'bad'), checker.output.result));
+      card.appendChild(row);
+      (checker.output.checks || []).forEach(k => {
+        const d = el('div', 'check');
+        const claim = el('div', 'claim');
+        claim.appendChild(el('span', 'mark ' + (k.ok ? 'ok' : 'bad'), k.ok ? '✓' : '✗'));
+        claim.appendChild(document.createTextNode(k.claim));
+        d.appendChild(claim);
+        d.appendChild(el('div', 'ev', k.evidence));
+        card.appendChild(d);
+      });
+    }
+    app.appendChild(card);
+  });
+}
+
+fetch('./results.json')
+  .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+  .then(render)
+  .catch(e => {
+    const app = document.getElementById('app');
+    app.textContent = '';
+    app.appendChild(el('p', 'err', 'Could not load results.json: ' + e.message));
+  });
+</script>
+</body>
+</html>

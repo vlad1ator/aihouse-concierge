@@ -1,0 +1,144 @@
+{
+  "task_id": "DEMO-1",
+  "request": "Need someone who knows robotics to review my demo by Thursday. I'm in Palo Alto, no car.",
+  "answer": null,
+  "dry_run": true,
+  "steps": [
+    {
+      "agent": "matcher",
+      "input": {
+        "type": "intro",
+        "request": "Need someone who knows robotics to review my demo by Thursday. I'm in Palo Alto, no car.",
+        "answer": null
+      },
+      "output": {
+        "type": "intro",
+        "candidates": [
+          {
+            "id": "r23",
+            "why": "Noah Pierce lists robotics and perception in skills and lives in the Palo Alto house, so no car is needed. His card is open to demo reviews. He is free Wed 18:00-19:30, before the Thursday deadline. He has used 1 of his max 2 intros this week, so he has room for one more.",
+            "opener": "Hi Noah, a fellow Palo Alto resident (robotics, no car) would love a demo review. Could you do Wed 18:00-19:30?"
+          },
+          {
+            "id": "r09",
+            "why": "Kai Moreno lists robotics, controls and legged locomotion in skills. His card is open to demo reviews and says he can drive to Palo Alto, and he has a car. He is free Wed 19:00-21:00, before the Thursday deadline. He has used 0 of his max 2 intros this week.",
+            "opener": "Hi Kai, a Palo Alto resident without a car needs a robotics demo review by Thursday. Could you drive over Wed 19:00-21:00?"
+          }
+        ]
+      },
+      "error": null,
+      "at": "2026-12-13T23:42:34.072Z"
+    },
+    {
+      "agent": "resident:r23",
+      "input": {
+        "id": "r23"
+      },
+      "output": {
+        "id": "r23",
+        "decision": "accept",
+        "slot": "Wed 18:00-19:30",
+        "reason": "Demo reviews are on my card under open_to. Wed 18:00-19:30 is on my card and falls before the Thursday deadline. I have used 1 of my max 2 intros this week, and the request is not from a recruiter, so no limit is broken."
+      },
+      "error": null,
+      "at": "2026-12-13T23:42:44.685Z"
+    },
+    {
+      "agent": "resident:r09",
+      "input": {
+        "id": "r09"
+      },
+      "output": {
+        "id": "r09",
+        "decision": "accept",
+        "slot": "Wed 19:00-21:00",
+        "reason": "Demo reviews and robotics intros are on my card, and I can drive to Palo Alto. Wed 19:00-21:00 is on my card and is before the Thursday deadline. I have used 0 of my max 2 intros this week, and the request is not from a recruiter."
+      },
+      "error": null,
+      "at": "2026-12-13T23:42:59.620Z"
+    },
+    {
+      "agent": "checker",
+      "input": {},
+      "output": {
+        "result": "PASS",
+        "checks": [
+          {
+            "claim": "Every resident id and name cited exists in the data and the names match the ids",
+            "ok": true,
+            "evidence": "r23 = Noah Pierce (Palo Alto) and r09 = Kai Moreno (Mountain View). Both match the names used in why, opener and reason."
+          },
+          {
+            "claim": "r23 skills, house and car as cited in why/opener match the data",
+            "ok": true,
+            "evidence": "r23.skills = [\"robotics\",\"perception\",\"fundraising\"], r23.house = \"Palo Alto\", r23.has_car = false. The why text cites robotics, perception and the Palo Alto house."
+          },
+          {
+            "claim": "r09 skills, has_car and open_to as cited match the data",
+            "ok": true,
+            "evidence": "r09.skills = [\"robotics\",\"controls\",\"legged locomotion\"], r09.has_car = true, r09.card.open_to includes \"demo reviews\" and \"can drive to Palo Alto\"."
+          },
+          {
+            "claim": "The slots cited are the ones on each card",
+            "ok": true,
+            "evidence": "r23.card.available = [\"Wed 18:00-19:30\"]. r09.card.available = [\"Wed 19:00-21:00\"]. Both match the cited slots exactly."
+          },
+          {
+            "claim": "The intro counts and limits cited match the data",
+            "ok": true,
+            "evidence": "r23.card.limits = [\"max 2 intros/week\",\"no recruiters\"] with intros_this_week = 1, so 1 of 2 is correct. r09.card.limits = [\"no recruiters\",\"max 2 intros/week\"] with intros_this_week = 0, so 0 of 2 is correct."
+          },
+          {
+            "claim": "Intro limits are respected, so neither candidate is over their weekly max",
+            "ok": true,
+            "evidence": "r23: 1 < 2. r09: 0 < 2. Not chosen: r01 is at its limit (max 1 intro/week, intros_this_week = 1), so excluding it is correct."
+          },
+          {
+            "claim": "Location and car constraint: the requester is in Palo Alto with no car, and each candidate can reach them",
+            "ok": true,
+            "evidence": "r23 lives in the Palo Alto house, so no travel is needed. r09 is in Mountain View, but r09.has_car = true and r09.card.open_to includes \"can drive to Palo Alto\". No candidate has a location limit that blocks the request (r16 is \"SF only\" and is not chosen)."
+          },
+          {
+            "claim": "The deadline is met: both slots fall on Wednesday, before the Thursday deadline",
+            "ok": true,
+            "evidence": "The slots are Wed 18:00-19:30 and Wed 19:00-21:00, and Wednesday comes before Thursday."
+          },
+          {
+            "claim": "The skill requirement is met: the request needs robotics and a demo review",
+            "ok": true,
+            "evidence": "Both candidates have \"robotics\" in skills. Both have \"demo reviews\" in card.open_to."
+          },
+          {
+            "claim": "There are at most 2 candidates",
+            "ok": true,
+            "evidence": "The matcher returned 2 candidates, r23 and r09."
+          },
+          {
+            "claim": "No count claims or house/date requests need checking against beds_open",
+            "ok": true,
+            "evidence": "The outputs contain no \"N of M residents\" aggregate claims. The request has no dates or house stay, so houses.json beds_open does not apply."
+          },
+          {
+            "claim": "The resident:r23 decision is consistent with its own card",
+            "ok": true,
+            "evidence": "The decision is accept with slot \"Wed 18:00-19:30\", which is in r23.card.available. open_to includes \"demo reviews\". The reason's \"1 of my max 2\" matches the card."
+          },
+          {
+            "claim": "The resident:r09 decision is consistent with its own card",
+            "ok": true,
+            "evidence": "The decision is accept with slot \"Wed 19:00-21:00\", which is in r09.card.available. open_to includes \"demo reviews\", \"robotics intros\" and \"can drive to Palo Alto\". The reason's \"0 of my max 2\" matches the card."
+          },
+          {
+            "claim": "The openers contain no invented facts",
+            "ok": true,
+            "evidence": "Both openers cite only the requester's facts (Palo Alto, no car, robotics demo review, Thursday) and the candidate's own card slot."
+          }
+        ]
+      },
+      "error": null,
+      "at": "2026-12-13T23:49:17.598Z"
+    }
+  ],
+  "status": "awaiting_approval",
+  "updated_at": "2026-12-13T23:49:37.686Z"
+}
